@@ -1,6 +1,6 @@
 # EcoPassport AI — Tahap 1: Hardening & Supabase Auth
 
-Status: planned / implementation branch created  
+Status: in progress  
 Target: stable competition demo and portfolio  
 Base branch: `main`  
 Working branch: `hardening/phase-1-auth-security`  
@@ -14,6 +14,17 @@ Baseline commit: `a3824b3a94c68ebcd9e21ef12523f9e510ebc628`
 - Do not trust a user ID, username, score, or role supplied by the browser.
 - Preserve existing action records and scoring behavior during identity migration.
 - Keep UI changes minimal and coordinate any visible login/register UI with the existing design.
+
+## Progress log
+
+### Completed — baseline response-header hardening
+- Disabled the `X-Powered-By` response header.
+- Added `X-Content-Type-Options: nosniff`.
+- Added `X-Frame-Options: DENY` to prevent the app being embedded in frames.
+- Added a restrictive `Referrer-Policy`.
+- Disabled browser camera, microphone, and geolocation permissions through `Permissions-Policy`.
+- Change is isolated to `next.config.ts` on this branch.
+- Runtime/header verification is still pending because the app has not yet been run in a local environment.
 
 ## Work sequence
 
@@ -77,7 +88,8 @@ Never prefix server secrets with `NEXT_PUBLIC_`. Never commit real values.
 - The live Supabase schema, RLS policies, Storage visibility, Auth settings, and deployed environment are not yet verified.
 - A safe identity migration requires a database backup and a reviewed legacy-user mapping.
 - Dependency updates must regenerate `package-lock.json` using npm; editing only `package.json` is not an acceptable finished change.
-- No lint, test, or build result is claimed until commands are actually run in a local checkout.
+- The GitHub connector can read and write repository files, but this execution environment currently cannot access the npm registry or clone the repository for runtime checks. No lint, test, or build result is claimed.
+- Security headers have been committed, but their actual response behavior still needs runtime verification.
 
 ## Completion criteria
 
